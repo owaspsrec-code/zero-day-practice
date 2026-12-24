@@ -1,0 +1,21 @@
+--- a/05-cart/cart.c
++++ b/05-cart/cart.c
+@@ -34,10 +34,15 @@
+         fprintf(stderr, "no such item\n");
+         return 1;
+     }
+-    int qty = atoi(argv[2]);
+-    int total = price * qty;
++    char *end = NULL;
++    long qty = strtol(argv[2], &end, 10);
++    if (end == argv[2] || *end != '\0' || qty < 1 || qty > 100) {
++        fprintf(stderr, "quantity must be 1 to 100\n");
++        return 1;
++    }
++    int total = price * (int)qty;
+ 
+-    printf("Wallet: Rs %d. Order: %d x %s = Rs %d.\n", wallet, qty, argv[1], total);
++    printf("Wallet: Rs %d. Order: %ld x %s = Rs %d.\n", wallet, qty, argv[1], total);
+     if (total > wallet) {
+         printf("Declined: not enough money.\n");
+         return 1;

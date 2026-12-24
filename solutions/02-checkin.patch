@@ -1,0 +1,11 @@
+--- a/02-checkin/parse.c
++++ b/02-checkin/parse.c
+@@ -13,7 +13,7 @@
+ }
+ 
+ static void set_name(struct ticket *t, const char *value) {
+-    strcpy(t->name, value);
++    snprintf(t->name, sizeof t->name, "%s", value);
+ }
+ 
+ static void set_note(struct ticket *t, const char *value) {

@@ -1,0 +1,10 @@
+--- a/04-session/session.c
++++ b/04-session/session.c
+@@ -26,6 +26,7 @@
+         return;
+     }
+     free(current);
++    current = NULL;
+     printf("logged out\n");
+ }
+ 
